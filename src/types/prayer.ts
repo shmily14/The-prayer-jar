@@ -10,14 +10,18 @@ export interface TranslationMeta {
   publicDomain: boolean;
 }
 
+export interface TopicScripture {
+  reference: string;
+  verses: Record<BibleTranslation, string>;
+}
+
 export interface PrayerTopic {
   id: string;
   title: string;
   subtitle: string;
   accentColor: string;
-  reference: string;
-  verses: Record<BibleTranslation, string>;
   prayer: string;
+  scriptures: TopicScripture[];
 }
 
 export interface TopicsDataset {
