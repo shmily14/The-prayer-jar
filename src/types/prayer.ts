@@ -56,6 +56,9 @@ export interface PrayerEntry {
 export interface UserPreferences {
   themeMode: ThemeMode;
   preferredTranslation: BibleTranslation;
+  reminderEnabled: boolean;
+  reminderHour: number; // 0-23 local time
+  reminderMinute: number; // 0-59 local time
 }
 
 export type RootTabParamList = {

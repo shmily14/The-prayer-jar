@@ -16,6 +16,9 @@ export const STORAGE_KEYS = {
 export const DEFAULT_PREFERENCES: UserPreferences = {
   themeMode: 'light',
   preferredTranslation: 'WEB',
+  reminderEnabled: false,
+  reminderHour: 8,
+  reminderMinute: 0,
 };
 
 export async function loadPrayerEntries(): Promise<PrayerEntry[]> {
@@ -38,9 +41,25 @@ export async function loadUserPreferences(): Promise<UserPreferences> {
     const raw = await AsyncStorage.getItem(STORAGE_KEYS.preferences);
     if (!raw) return DEFAULT_PREFERENCES;
     const parsed = JSON.parse(raw) as Partial<UserPreferences>;
+    const hour =
+      typeof parsed.reminderHour === 'number' &&
+      parsed.reminderHour >= 0 &&
+      parsed.reminderHour <= 23
+        ? Math.floor(parsed.reminderHour)
+        : DEFAULT_PREFERENCES.reminderHour;
+    const minute =
+      typeof parsed.reminderMinute === 'number' &&
+      parsed.reminderMinute >= 0 &&
+      parsed.reminderMinute <= 59
+        ? Math.floor(parsed.reminderMinute)
+        : DEFAULT_PREFERENCES.reminderMinute;
+
     return {
       themeMode: parsed.themeMode === 'dark' ? 'dark' : 'light',
       preferredTranslation: parsed.preferredTranslation === 'KJV' ? 'KJV' : 'WEB',
+      reminderEnabled: Boolean(parsed.reminderEnabled),
+      reminderHour: hour,
+      reminderMinute: minute,
     };
   } catch {
     return DEFAULT_PREFERENCES;

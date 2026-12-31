@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import {
   Alert,
   Pressable,
+  ScrollView,
   SectionList,
   StyleSheet,
   Text,
@@ -14,6 +15,8 @@ import { CategoryPill } from '../components/CategoryPill';
 import { EmptyState } from '../components/EmptyState';
 import { MarkAnsweredModal } from '../components/MarkAnsweredModal';
 import { ScreenHeader } from '../components/ScreenHeader';
+import { SearchBar } from '../components/SearchBar';
+import { getCategoryLabel, PRAYER_CATEGORIES } from '../constants/categories';
 import { radii, spacing, typography } from '../constants/theme';
 import { usePrayer } from '../context/PrayerContext';
 import type { PrayerEntry } from '../types/prayer';
@@ -33,11 +36,38 @@ export function AnsweredScreen() {
     deletePrayer,
   } = usePrayer();
 
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [searchQuery, setSearchQuery] = useState('');
   const [editingEntry, setEditingEntry] = useState<PrayerEntry | null>(null);
+
+  const availableCategories = useMemo(() => {
+    const usedIds = new Set(answeredPrayers.map((p) => p.category));
+    return PRAYER_CATEGORIES.filter((c) => usedIds.has(c.id));
+  }, [answeredPrayers]);
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  const filteredAnswered = useMemo(() => {
+    return answeredPrayers.filter((entry) => {
+      if (selectedCategory !== 'all' && entry.category !== selectedCategory) {
+        return false;
+      }
+      if (!normalizedQuery) return true;
+      const haystack = [
+        entry.text,
+        entry.answerNote ?? '',
+        entry.reference ?? '',
+        getCategoryLabel(entry.category),
+      ]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(normalizedQuery);
+    });
+  }, [answeredPrayers, selectedCategory, normalizedQuery]);
 
   const sections = useMemo<TimelineSection[]>(() => {
     const groups = new Map<string, PrayerEntry[]>();
-    answeredPrayers.forEach((entry) => {
+    filteredAnswered.forEach((entry) => {
       const label = formatMonthYear(entry.answeredAt ?? entry.updatedAt);
       const list = groups.get(label) ?? [];
       list.push(entry);
@@ -47,7 +77,12 @@ export function AnsweredScreen() {
       title,
       data,
     }));
-  }, [answeredPrayers]);
+  }, [filteredAnswered]);
+
+  const handleClearFilters = () => {
+    setSelectedCategory('all');
+    setSearchQuery('');
+  };
 
   const handleRestore = (entry: PrayerEntry) => {
     Alert.alert(
@@ -212,11 +247,82 @@ export function AnsweredScreen() {
     >
       <ScreenHeader title="Answered" subtitle={subtitle} />
 
+      {answeredPrayers.length > 0 ? (
+        <>
+          <SearchBar
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+            placeholder="Search prayers, testimonies, or tags..."
+          />
+          {availableCategories.length > 0 ? (
+            <View style={styles.filterContainer}>
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={styles.filterRow}
+              >
+                <Pressable
+                  onPress={() => setSelectedCategory('all')}
+                  style={[
+                    styles.allChip,
+                    {
+                      backgroundColor:
+                        selectedCategory === 'all'
+                          ? theme.highlight
+                          : theme.surfaceMuted,
+                      borderColor:
+                        selectedCategory === 'all' ? 'transparent' : theme.border,
+                    },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      styles.allChipText,
+                      {
+                        color:
+                          selectedCategory === 'all'
+                            ? theme.white
+                            : theme.textPrimary,
+                      },
+                    ]}
+                  >
+                    All ({answeredPrayers.length})
+                  </Text>
+                </Pressable>
+                {availableCategories.map((cat) => (
+                  <CategoryPill
+                    key={cat.id}
+                    categoryId={cat.id}
+                    labelOverride={getCategoryLabel(cat.id)}
+                    selected={selectedCategory === cat.id}
+                    onPress={() =>
+                      setSelectedCategory((prev) =>
+                        prev === cat.id ? 'all' : cat.id
+                      )
+                    }
+                    size="md"
+                  />
+                ))}
+              </ScrollView>
+            </View>
+          ) : null}
+        </>
+      ) : null}
+
       {answeredPrayers.length === 0 ? (
         <EmptyState
           icon="sparkles-outline"
           title="Your Praise Wall awaits"
           body="When a prayer in My Jar is answered, mark it as answered to preserve the date and your testimony note here."
+          tone="gold"
+        />
+      ) : filteredAnswered.length === 0 ? (
+        <EmptyState
+          icon="search-outline"
+          title="No matching answered prayers"
+          body="Try a different keyword or clear your filters to browse your full Praise Wall."
+          actionLabel="Clear Filters"
+          onAction={handleClearFilters}
           tone="gold"
         />
       ) : (
@@ -239,6 +345,7 @@ export function AnsweredScreen() {
           )}
           contentContainerStyle={styles.listContent}
           stickySectionHeadersEnabled={false}
+          keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         />
       )}
@@ -259,6 +366,25 @@ export function AnsweredScreen() {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
+  },
+  filterContainer: {
+    marginBottom: spacing.xs,
+  },
+  filterRow: {
+    paddingHorizontal: spacing.lg,
+    gap: 8,
+    alignItems: 'center',
+  },
+  allChip: {
+    paddingHorizontal: 14,
+    paddingVertical: 7,
+    borderRadius: radii.pill,
+    borderWidth: StyleSheet.hairlineWidth,
+  },
+  allChipText: {
+    fontFamily: typography.sansFamily,
+    fontSize: typography.sizes.caption,
+    fontWeight: '500',
   },
   listContent: {
     paddingHorizontal: spacing.lg,

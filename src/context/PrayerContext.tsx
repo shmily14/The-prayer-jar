@@ -19,6 +19,10 @@ import {
   savePrayerEntries,
   saveUserPreferences,
 } from '../storage';
+import {
+  cancelDailyPrayerReminder,
+  scheduleDailyPrayerReminder,
+} from '../utils/notifications';
 import type {
   BibleTranslation,
   PrayerEntry,
@@ -61,6 +65,8 @@ interface PrayerContextValue {
   setThemeMode: (mode: ThemeMode) => void;
   toggleThemeMode: () => void;
   setPreferredTranslation: (translation: BibleTranslation) => void;
+  setReminderEnabled: (enabled: boolean) => Promise<boolean>;
+  setReminderTime: (hour: number, minute: number) => Promise<boolean>;
 }
 
 const PrayerContext = createContext<PrayerContextValue | undefined>(undefined);
@@ -224,6 +230,56 @@ export function PrayerProvider({ children }: { children: React.ReactNode }) {
     [preferences, persistPreferences]
   );
 
+  const setReminderEnabled = useCallback(
+    async (enabled: boolean): Promise<boolean> => {
+      if (!enabled) {
+        await cancelDailyPrayerReminder();
+        persistPreferences({ ...preferences, reminderEnabled: false });
+        return true;
+      }
+      const scheduled = await scheduleDailyPrayerReminder(
+        preferences.reminderHour,
+        preferences.reminderMinute
+      );
+      if (!scheduled) {
+        persistPreferences({ ...preferences, reminderEnabled: false });
+        return false;
+      }
+      persistPreferences({ ...preferences, reminderEnabled: true });
+      return true;
+    },
+    [preferences, persistPreferences]
+  );
+
+  const setReminderTime = useCallback(
+    async (hour: number, minute: number): Promise<boolean> => {
+      const safeHour = ((Math.floor(hour) % 24) + 24) % 24;
+      const safeMinute = ((Math.floor(minute) % 60) + 60) % 60;
+      if (preferences.reminderEnabled) {
+        const scheduled = await scheduleDailyPrayerReminder(
+          safeHour,
+          safeMinute
+        );
+        if (!scheduled) {
+          persistPreferences({
+            ...preferences,
+            reminderEnabled: false,
+            reminderHour: safeHour,
+            reminderMinute: safeMinute,
+          });
+          return false;
+        }
+      }
+      persistPreferences({
+        ...preferences,
+        reminderHour: safeHour,
+        reminderMinute: safeMinute,
+      });
+      return true;
+    },
+    [preferences, persistPreferences]
+  );
+
   const activePrayers = useMemo(
     () =>
       entries
@@ -268,6 +324,8 @@ export function PrayerProvider({ children }: { children: React.ReactNode }) {
       setThemeMode,
       toggleThemeMode,
       setPreferredTranslation,
+      setReminderEnabled,
+      setReminderTime,
     }),
     [
       hydrated,
@@ -285,6 +343,8 @@ export function PrayerProvider({ children }: { children: React.ReactNode }) {
       setThemeMode,
       toggleThemeMode,
       setPreferredTranslation,
+      setReminderEnabled,
+      setReminderTime,
     ]
   );
 

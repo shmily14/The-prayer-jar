@@ -16,6 +16,7 @@ import { EmptyState } from '../components/EmptyState';
 import { MarkAnsweredModal } from '../components/MarkAnsweredModal';
 import { PrayerFormModal } from '../components/PrayerFormModal';
 import { ScreenHeader } from '../components/ScreenHeader';
+import { SearchBar } from '../components/SearchBar';
 import { getCategoryLabel, PRAYER_CATEGORIES } from '../constants/categories';
 import { radii, spacing, typography } from '../constants/theme';
 import { usePrayer } from '../context/PrayerContext';
@@ -33,6 +34,7 @@ export function MyJarScreen() {
   } = usePrayer();
 
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [searchQuery, setSearchQuery] = useState('');
   const [formVisible, setFormVisible] = useState(false);
   const [editingPrayer, setEditingPrayer] = useState<PrayerEntry | null>(null);
   const [answeringPrayer, setAnsweringPrayer] = useState<PrayerEntry | null>(
@@ -45,10 +47,31 @@ export function MyJarScreen() {
     return PRAYER_CATEGORIES.filter((c) => usedIds.has(c.id));
   }, [activePrayers]);
 
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
   const filteredPrayers = useMemo(() => {
-    if (selectedCategory === 'all') return activePrayers;
-    return activePrayers.filter((p) => p.category === selectedCategory);
-  }, [activePrayers, selectedCategory]);
+    return activePrayers.filter((entry) => {
+      if (selectedCategory !== 'all' && entry.category !== selectedCategory) {
+        return false;
+      }
+      if (!normalizedQuery) return true;
+      const haystack = [
+        entry.text,
+        entry.reference ?? '',
+        getCategoryLabel(entry.category),
+      ]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(normalizedQuery);
+    });
+  }, [activePrayers, selectedCategory, normalizedQuery]);
+
+  const hasFilters = selectedCategory !== 'all' || normalizedQuery.length > 0;
+
+  const handleClearFilters = () => {
+    setSelectedCategory('all');
+    setSearchQuery('');
+  };
 
   const handleOpenAdd = () => {
     setEditingPrayer(null);
@@ -169,7 +192,11 @@ export function MyJarScreen() {
             },
           ]}
         >
-          <Ionicons name="checkmark-circle-outline" size={16} color={theme.highlight} />
+          <Ionicons
+            name="checkmark-circle-outline"
+            size={16}
+            color={theme.highlight}
+          />
           <Text style={[styles.answeredBtnText, { color: theme.textPrimary }]}>
             Mark as Answered
           </Text>
@@ -185,57 +212,66 @@ export function MyJarScreen() {
     >
       <ScreenHeader title="My Jar" subtitle={subtitle} />
 
-      {availableCategories.length > 0 ? (
-        <View style={styles.filterContainer}>
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={styles.filterRow}
-          >
-            <Pressable
-              onPress={() => setSelectedCategory('all')}
-              style={[
-                styles.allChip,
-                {
-                  backgroundColor:
-                    selectedCategory === 'all'
-                      ? theme.accent
-                      : theme.surfaceMuted,
-                  borderColor:
-                    selectedCategory === 'all' ? 'transparent' : theme.border,
-                },
-              ]}
-            >
-              <Text
-                style={[
-                  styles.allChipText,
-                  {
-                    color:
-                      selectedCategory === 'all'
-                        ? theme.white
-                        : theme.textPrimary,
-                  },
-                ]}
+      {activePrayers.length > 0 ? (
+        <>
+          <SearchBar
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+            placeholder="Search prayers, tags, or Scripture..."
+          />
+          {availableCategories.length > 0 ? (
+            <View style={styles.filterContainer}>
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={styles.filterRow}
               >
-                All ({activePrayers.length})
-              </Text>
-            </Pressable>
-            {availableCategories.map((cat) => (
-              <CategoryPill
-                key={cat.id}
-                categoryId={cat.id}
-                labelOverride={getCategoryLabel(cat.id)}
-                selected={selectedCategory === cat.id}
-                onPress={() =>
-                  setSelectedCategory((prev) =>
-                    prev === cat.id ? 'all' : cat.id
-                  )
-                }
-                size="md"
-              />
-            ))}
-          </ScrollView>
-        </View>
+                <Pressable
+                  onPress={() => setSelectedCategory('all')}
+                  style={[
+                    styles.allChip,
+                    {
+                      backgroundColor:
+                        selectedCategory === 'all'
+                          ? theme.accent
+                          : theme.surfaceMuted,
+                      borderColor:
+                        selectedCategory === 'all' ? 'transparent' : theme.border,
+                    },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      styles.allChipText,
+                      {
+                        color:
+                          selectedCategory === 'all'
+                            ? theme.white
+                            : theme.textPrimary,
+                      },
+                    ]}
+                  >
+                    All ({activePrayers.length})
+                  </Text>
+                </Pressable>
+                {availableCategories.map((cat) => (
+                  <CategoryPill
+                    key={cat.id}
+                    categoryId={cat.id}
+                    labelOverride={getCategoryLabel(cat.id)}
+                    selected={selectedCategory === cat.id}
+                    onPress={() =>
+                      setSelectedCategory((prev) =>
+                        prev === cat.id ? 'all' : cat.id
+                      )
+                    }
+                    size="md"
+                  />
+                ))}
+              </ScrollView>
+            </View>
+          ) : null}
+        </>
       ) : null}
 
       {activePrayers.length === 0 ? (
@@ -249,11 +285,15 @@ export function MyJarScreen() {
         />
       ) : filteredPrayers.length === 0 ? (
         <EmptyState
-          icon="funnel-outline"
-          title="No prayers in this category"
-          body="Try viewing all active prayers or add a new prayer with this tag."
-          actionLabel="Show All Prayers"
-          onAction={() => setSelectedCategory('all')}
+          icon="search-outline"
+          title="No matching prayers"
+          body={
+            hasFilters
+              ? 'Try a different keyword or clear your active filters to see everything in your jar.'
+              : 'Add a prayer request to get started.'
+          }
+          actionLabel="Clear Filters"
+          onAction={handleClearFilters}
           tone="sage"
         />
       ) : (
@@ -262,6 +302,7 @@ export function MyJarScreen() {
           keyExtractor={(item) => item.id}
           renderItem={renderPrayerCard}
           contentContainerStyle={styles.listContent}
+          keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         />
       )}

@@ -19,6 +19,14 @@ import { radii, spacing, typography } from '../constants/theme';
 import { usePrayer } from '../context/PrayerContext';
 import { formatPrayersBackupText } from '../storage';
 import type { BibleTranslation } from '../types/prayer';
+import { formatReminderTime } from '../utils/notifications';
+
+const REMINDER_PRESETS = [
+  { label: '7:00 AM', hour: 7, minute: 0 },
+  { label: '8:00 AM', hour: 8, minute: 0 },
+  { label: '12:00 PM', hour: 12, minute: 0 },
+  { label: '9:00 PM', hour: 21, minute: 0 },
+] as const;
 
 export function SettingsScreen() {
   const {
@@ -30,11 +38,57 @@ export function SettingsScreen() {
     preferences,
     setThemeMode,
     setPreferredTranslation,
+    setReminderEnabled,
+    setReminderTime,
   } = usePrayer();
 
   const [previewVisible, setPreviewVisible] = useState(false);
 
   const backupText = formatPrayersBackupText(entries);
+
+  const isPM = preferences.reminderHour >= 12;
+  const displayHour12 =
+    preferences.reminderHour % 12 === 0 ? 12 : preferences.reminderHour % 12;
+
+  const handleToggleReminder = async (enabled: boolean) => {
+    const ok = await setReminderEnabled(enabled);
+    if (enabled && !ok) {
+      Alert.alert(
+        'Notifications turned off',
+        'Enable notifications for The Prayer Jar in your device settings to receive daily local reminders.'
+      );
+    }
+  };
+
+  const handleSelectTime = async (hour: number, minute: number) => {
+    const ok = await setReminderTime(hour, minute);
+    if (!ok) {
+      Alert.alert(
+        'Could not update reminder',
+        'Notification permission is currently disabled in your device settings.'
+      );
+    }
+  };
+
+  const handleAdjustHour = (delta: number) => {
+    const nextHour = (preferences.reminderHour + delta + 24) % 24;
+    void handleSelectTime(nextHour, preferences.reminderMinute);
+  };
+
+  const handleAdjustMinute = (delta: number) => {
+    const totalMinutes =
+      preferences.reminderHour * 60 + preferences.reminderMinute + delta;
+    const wrapped = (totalMinutes + 24 * 60) % (24 * 60);
+    void handleSelectTime(Math.floor(wrapped / 60), wrapped % 60);
+  };
+
+  const handleToggleMeridiem = (targetPM: boolean) => {
+    if (targetPM === isPM) return;
+    const nextHour = targetPM
+      ? (preferences.reminderHour + 12) % 24
+      : (preferences.reminderHour - 12 + 24) % 24;
+    void handleSelectTime(nextHour, preferences.reminderMinute);
+  };
 
   const handleExportBackup = async () => {
     try {
@@ -152,6 +206,226 @@ export function SettingsScreen() {
               </Text>
             </Pressable>
           </View>
+        </View>
+
+        {/* Daily Prayer Reminder */}
+        <Text style={[styles.sectionLabel, { color: theme.textSecondary }]}>
+          DAILY PRAYER REMINDER
+        </Text>
+        <View
+          style={[
+            styles.card,
+            { backgroundColor: theme.surface, borderColor: theme.border },
+          ]}
+        >
+          <View style={styles.row}>
+            <View
+              style={[
+                styles.iconBadge,
+                {
+                  backgroundColor: preferences.reminderEnabled
+                    ? theme.accentLight
+                    : theme.surfaceMuted,
+                },
+              ]}
+            >
+              <Ionicons
+                name={
+                  preferences.reminderEnabled
+                    ? 'notifications-outline'
+                    : 'notifications-off-outline'
+                }
+                size={20}
+                color={
+                  preferences.reminderEnabled
+                    ? theme.accent
+                    : theme.textTertiary
+                }
+              />
+            </View>
+            <View style={styles.rowText}>
+              <Text style={[styles.rowTitle, { color: theme.textPrimary }]}>
+                Local Daily Reminder
+              </Text>
+              <Text style={[styles.rowSub, { color: theme.textSecondary }]}>
+                {preferences.reminderEnabled
+                  ? `Scheduled daily at ${formatReminderTime(
+                      preferences.reminderHour,
+                      preferences.reminderMinute
+                    )}`
+                  : 'Optional gentle nudge on this device only'}
+              </Text>
+            </View>
+            <Switch
+              value={preferences.reminderEnabled}
+              onValueChange={(value) => void handleToggleReminder(value)}
+              trackColor={{ false: theme.border, true: theme.accent }}
+              thumbColor={theme.white}
+            />
+          </View>
+
+          {preferences.reminderEnabled ? (
+            <>
+              <View style={[styles.divider, { backgroundColor: theme.border }]} />
+
+              <View style={styles.presetRow}>
+                {REMINDER_PRESETS.map((preset) => {
+                  const active =
+                    preferences.reminderHour === preset.hour &&
+                    preferences.reminderMinute === preset.minute;
+                  return (
+                    <Pressable
+                      key={preset.label}
+                      onPress={() =>
+                        void handleSelectTime(preset.hour, preset.minute)
+                      }
+                      style={[
+                        styles.presetChip,
+                        {
+                          backgroundColor: active
+                            ? theme.accent
+                            : theme.surfaceMuted,
+                          borderColor: active ? 'transparent' : theme.border,
+                        },
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          styles.presetChipText,
+                          {
+                            color: active ? theme.white : theme.textPrimary,
+                            fontWeight: active ? '600' : '500',
+                          },
+                        ]}
+                      >
+                        {preset.label}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+
+              <View
+                style={[
+                  styles.timePickerBox,
+                  {
+                    backgroundColor: theme.background,
+                    borderColor: theme.border,
+                  },
+                ]}
+              >
+                <View style={styles.stepperGroup}>
+                  <Pressable
+                    onPress={() => handleAdjustHour(1)}
+                    hitSlop={8}
+                    accessibilityLabel="Increase hour"
+                  >
+                    <Ionicons
+                      name="chevron-up"
+                      size={20}
+                      color={theme.textSecondary}
+                    />
+                  </Pressable>
+                  <Text
+                    style={[styles.timeDigit, { color: theme.textPrimary }]}
+                  >
+                    {String(displayHour12).padStart(2, '0')}
+                  </Text>
+                  <Pressable
+                    onPress={() => handleAdjustHour(-1)}
+                    hitSlop={8}
+                    accessibilityLabel="Decrease hour"
+                  >
+                    <Ionicons
+                      name="chevron-down"
+                      size={20}
+                      color={theme.textSecondary}
+                    />
+                  </Pressable>
+                </View>
+
+                <Text style={[styles.timeColon, { color: theme.textSecondary }]}>
+                  :
+                </Text>
+
+                <View style={styles.stepperGroup}>
+                  <Pressable
+                    onPress={() => handleAdjustMinute(5)}
+                    hitSlop={8}
+                    accessibilityLabel="Increase minutes"
+                  >
+                    <Ionicons
+                      name="chevron-up"
+                      size={20}
+                      color={theme.textSecondary}
+                    />
+                  </Pressable>
+                  <Text
+                    style={[styles.timeDigit, { color: theme.textPrimary }]}
+                  >
+                    {String(preferences.reminderMinute).padStart(2, '0')}
+                  </Text>
+                  <Pressable
+                    onPress={() => handleAdjustMinute(-5)}
+                    hitSlop={8}
+                    accessibilityLabel="Decrease minutes"
+                  >
+                    <Ionicons
+                      name="chevron-down"
+                      size={20}
+                      color={theme.textSecondary}
+                    />
+                  </Pressable>
+                </View>
+
+                <View
+                  style={[
+                    styles.meridiemCol,
+                    { borderColor: theme.border, backgroundColor: theme.surface },
+                  ]}
+                >
+                  <Pressable
+                    onPress={() => handleToggleMeridiem(false)}
+                    style={[
+                      styles.meridiemBtn,
+                      !isPM && { backgroundColor: theme.accentLight },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.meridiemText,
+                        {
+                          color: !isPM ? theme.accent : theme.textTertiary,
+                          fontWeight: !isPM ? '700' : '500',
+                        },
+                      ]}
+                    >
+                      AM
+                    </Text>
+                  </Pressable>
+                  <Pressable
+                    onPress={() => handleToggleMeridiem(true)}
+                    style={[
+                      styles.meridiemBtn,
+                      isPM && { backgroundColor: theme.accentLight },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.meridiemText,
+                        {
+                          color: isPM ? theme.accent : theme.textTertiary,
+                          fontWeight: isPM ? '700' : '500',
+                        },
+                      ]}
+                    >
+                      PM
+                    </Text>
+                  </Pressable>
+                </View>
+              </View>
+            </>
+          ) : null}
         </View>
 
         {/* Scripture Translation */}
@@ -300,10 +574,7 @@ export function SettingsScreen() {
               <Text style={[styles.previewTitle, { color: theme.textPrimary }]}>
                 Plain Text Backup
               </Text>
-              <Pressable
-                onPress={() => setPreviewVisible(false)}
-                hitSlop={10}
-              >
+              <Pressable onPress={() => setPreviewVisible(false)} hitSlop={10}>
                 <Ionicons name="close" size={22} color={theme.textSecondary} />
               </Pressable>
             </View>
@@ -418,6 +689,63 @@ const styles = StyleSheet.create({
   themeTileLabel: {
     fontFamily: typography.serifMediumFamily,
     fontSize: 13,
+  },
+  presetRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginBottom: 12,
+  },
+  presetChip: {
+    paddingHorizontal: 11,
+    paddingVertical: 6,
+    borderRadius: radii.pill,
+    borderWidth: StyleSheet.hairlineWidth,
+  },
+  presetChipText: {
+    fontFamily: typography.sansFamily,
+    fontSize: 12,
+  },
+  timePickerBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 14,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderRadius: radii.md,
+    borderWidth: StyleSheet.hairlineWidth,
+  },
+  stepperGroup: {
+    alignItems: 'center',
+    gap: 2,
+    minWidth: 48,
+  },
+  timeDigit: {
+    fontFamily: typography.serifSemiBoldFamily,
+    fontSize: 28,
+    lineHeight: 34,
+  },
+  timeColon: {
+    fontFamily: typography.serifSemiBoldFamily,
+    fontSize: 24,
+    marginTop: -2,
+  },
+  meridiemCol: {
+    marginLeft: 8,
+    borderRadius: radii.sm,
+    borderWidth: StyleSheet.hairlineWidth,
+    overflow: 'hidden',
+  },
+  meridiemBtn: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    alignItems: 'center',
+  },
+  meridiemText: {
+    fontFamily: typography.sansFamily,
+    fontSize: 12,
+    letterSpacing: 0.4,
   },
   statsRow: {
     flexDirection: 'row',
