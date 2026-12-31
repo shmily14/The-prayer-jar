@@ -1,7 +1,7 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "meta": {
-    "title": "The Prayer Jar — Starter Topics",
+    "title": "The Prayer Jar — Expanded Topics",
     "translations": {
       "WEB": {
         "name": "World English Bible (British Edition)",
@@ -19,96 +19,469 @@
       "title": "Anxious or Overwhelmed",
       "subtitle": "Release heavy thoughts and rest in steady peace",
       "accentColor": "#6B8E78",
-      "reference": "Philippians 4:6-7",
-      "verses": {
-        "WEB": "In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God. And the peace of God, which surpasses all understanding, will guard your hearts and your thoughts in Christ Jesus.",
-        "KJV": "Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God. And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus."
-      },
-      "prayer": "Lord, my thoughts feel crowded and heavy right now, and I lay each worry down before You. Guard my heart and mind with Your quiet peace that goes beyond what I can understand. Help me breathe slowly and take just the next faithful step in Your care."
+      "prayer": "Lord, my thoughts feel crowded and heavy right now, and I lay each worry down before You. Guard my heart and mind with Your quiet peace that goes beyond what I can understand. Help me breathe slowly and take just the next faithful step in Your care.",
+      "scriptures": [
+        {
+          "reference": "Philippians 4:6-7",
+          "verses": {
+            "WEB": "Paste Philippians 4:6-7 (WEB)",
+            "KJV": "Paste Philippians 4:6-7 (KJV)"
+          }
+        },
+        {
+          "reference": "1 Peter 5:7",
+          "verses": {
+            "WEB": "Paste 1 Peter 5:7 (WEB)",
+            "KJV": "Paste 1 Peter 5:7 (KJV)"
+          }
+        },
+        {
+          "reference": "Matthew 11:28-30",
+          "verses": {
+            "WEB": "Paste Matthew 11:28-30 (WEB)",
+            "KJV": "Paste Matthew 11:28-30 (KJV)"
+          }
+        },
+        {
+          "reference": "Isaiah 26:3",
+          "verses": {
+            "WEB": "Paste Isaiah 26:3 (WEB)",
+            "KJV": "Paste Isaiah 26:3 (KJV)"
+          }
+        },
+        {
+          "reference": "Psalm 94:19",
+          "verses": {
+            "WEB": "Paste Psalm 94:19 (WEB)",
+            "KJV": "Paste Psalm 94:19 (KJV)"
+          }
+        }
+      ]
     },
     {
       "id": "grateful-and-thankful",
       "title": "Grateful & Thankful",
       "subtitle": "Pause to notice quiet mercies and daily gifts",
       "accentColor": "#C4A46B",
-      "reference": "1 Thessalonians 5:16-18",
-      "verses": {
-        "WEB": "Always rejoice. Pray without ceasing. In everything give thanks, for this is the will of God in Christ Jesus towards you.",
-        "KJV": "Rejoice evermore. Pray without ceasing. In every thing give thanks: for this is the will of God in Christ Jesus concerning you."
-      },
-      "prayer": "Thank You, God, for the ordinary mercies woven into this day—both the ones I easily see and the ones I almost miss. Open my eyes to notice Your goodness in small moments, and anchor my heart in steady gratitude. May my thankfulness overflow in kindness to the people around me."
+      "prayer": "Thank You, God, for the ordinary mercies woven into this day—both the ones I easily see and the ones I almost miss. Open my eyes to notice Your goodness in small moments, and anchor my heart in steady gratitude.",
+      "scriptures": [
+        {
+          "reference": "1 Thessalonians 5:16-18",
+          "verses": {
+            "WEB": "Paste 1 Thessalonians 5:16-18 (WEB)",
+            "KJV": "Paste 1 Thessalonians 5:16-18 (KJV)"
+          }
+        },
+        {
+          "reference": "Psalm 107:1",
+          "verses": {
+            "WEB": "Paste Psalm 107:1 (WEB)",
+            "KJV": "Paste Psalm 107:1 (KJV)"
+          }
+        },
+        {
+          "reference": "James 1:17",
+          "verses": {
+            "WEB": "Paste James 1:17 (WEB)",
+            "KJV": "Paste James 1:17 (KJV)"
+          }
+        },
+        {
+          "reference": "Psalm 118:24",
+          "verses": {
+            "WEB": "Paste Psalm 118:24 (WEB)",
+            "KJV": "Paste Psalm 118:24 (KJV)"
+          }
+        }
+      ]
     },
     {
       "id": "need-wisdom",
       "title": "Need Wisdom",
       "subtitle": "Ask freely for calm clarity and discernment",
       "accentColor": "#6B8E78",
-      "reference": "James 1:5",
-      "verses": {
-        "WEB": "But if any of you lacks wisdom, let him ask of God, who gives to all liberally and without reproach, and it will be given to him.",
-        "KJV": "If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him."
-      },
-      "prayer": "Father, I come to You honestly admitting I do not have all the answers. Grant me generous, unhurried wisdom to see this decision clearly and choose what is right and loving. Quiet the pressure to rush, and guide my steps in Your truth."
+      "prayer": "Father, I come to You honestly admitting I do not have all the answers. Grant me generous, unhurried wisdom to see this decision clearly and choose what is right and loving.",
+      "scriptures": [
+        {
+          "reference": "James 1:5",
+          "verses": {
+            "WEB": "Paste James 1:5 (WEB)",
+            "KJV": "Paste James 1:5 (KJV)"
+          }
+        },
+        {
+          "reference": "Proverbs 3:5-6",
+          "verses": {
+            "WEB": "Paste Proverbs 3:5-6 (WEB)",
+            "KJV": "Paste Proverbs 3:5-6 (KJV)"
+          }
+        },
+        {
+          "reference": "Psalm 32:8",
+          "verses": {
+            "WEB": "Paste Psalm 32:8 (WEB)",
+            "KJV": "Paste Psalm 32:8 (KJV)"
+          }
+        },
+        {
+          "reference": "Proverbs 16:9",
+          "verses": {
+            "WEB": "Paste Proverbs 16:9 (WEB)",
+            "KJV": "Paste Proverbs 16:9 (KJV)"
+          }
+        }
+      ]
     },
     {
       "id": "lonely-or-discouraged",
       "title": "Lonely or Discouraged",
       "subtitle": "Remember you are seen, held, and never alone",
       "accentColor": "#6B8E78",
-      "reference": "Isaiah 41:10",
-      "verses": {
-        "WEB": "Don't you be afraid, for I am with you. Don't be dismayed, for I am your God. I will strengthen you. Yes, I will help you. Yes, I will uphold you with the right hand of my righteousness.",
-        "KJV": "Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness."
-      },
-      "prayer": "Loving God, when this season feels quiet and isolating, remind me how close You really are. Lift my discouraged spirit with the assurance that I am deeply known and upheld by Your strength. Surround me with gentle reminders of Your presence today."
+      "prayer": "Loving God, when this season feels quiet and isolating, remind me how close You really are. Lift my discouraged spirit with the assurance that I am deeply known and upheld by Your strength.",
+      "scriptures": [
+        {
+          "reference": "Isaiah 41:10",
+          "verses": {
+            "WEB": "Paste Isaiah 41:10 (WEB)",
+            "KJV": "Paste Isaiah 41:10 (KJV)"
+          }
+        },
+        {
+          "reference": "Deuteronomy 31:6",
+          "verses": {
+            "WEB": "Paste Deuteronomy 31:6 (WEB)",
+            "KJV": "Paste Deuteronomy 31:6 (KJV)"
+          }
+        },
+        {
+          "reference": "Psalm 23:4",
+          "verses": {
+            "WEB": "Paste Psalm 23:4 (WEB)",
+            "KJV": "Paste Psalm 23:4 (KJV)"
+          }
+        },
+        {
+          "reference": "Zephaniah 3:17",
+          "verses": {
+            "WEB": "Paste Zephaniah 3:17 (WEB)",
+            "KJV": "Paste Zephaniah 3:17 (KJV)"
+          }
+        }
+      ]
     },
     {
       "id": "grief-and-comfort",
       "title": "Grief & Comfort",
       "subtitle": "Bring sorrow and tender memories into God's nearness",
       "accentColor": "#C4A46B",
-      "reference": "Psalm 34:18",
-      "verses": {
-        "WEB": "The LORD is near to those who have a broken heart, and saves those who have a crushed spirit.",
-        "KJV": "The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit."
-      },
-      "prayer": "Compassionate Lord, You do not turn away from sorrow, and I bring my aching heart just as it is to You. Sit close with me in this grief, hold every memory gently, and carry what feels too heavy to bear. Give me grace to take one quiet breath and one day at a time."
+      "prayer": "Compassionate Lord, You do not turn away from sorrow, and I bring my aching heart just as it is to You. Sit close with me in this grief, hold every memory gently, and carry what feels too heavy to bear.",
+      "scriptures": [
+        {
+          "reference": "Psalm 34:18",
+          "verses": {
+            "WEB": "Paste Psalm 34:18 (WEB)",
+            "KJV": "Paste Psalm 34:18 (KJV)"
+          }
+        },
+        {
+          "reference": "Matthew 5:4",
+          "verses": {
+            "WEB": "Paste Matthew 5:4 (WEB)",
+            "KJV": "Paste Matthew 5:4 (KJV)"
+          }
+        },
+        {
+          "reference": "2 Corinthians 1:3-4",
+          "verses": {
+            "WEB": "Paste 2 Corinthians 1:3-4 (WEB)",
+            "KJV": "Paste 2 Corinthians 1:3-4 (KJV)"
+          }
+        },
+        {
+          "reference": "Psalm 147:3",
+          "verses": {
+            "WEB": "Paste Psalm 147:3 (WEB)",
+            "KJV": "Paste Psalm 147:3 (KJV)"
+          }
+        }
+      ]
     },
     {
       "id": "peace-for-sleep",
       "title": "Peace for Sleep",
       "subtitle": "Set down the day and rest safely through the night",
       "accentColor": "#6B8E78",
-      "reference": "Psalm 4:8",
-      "verses": {
-        "WEB": "In peace I will both lay myself down and sleep, for you alone, LORD, make me live in safety.",
-        "KJV": "I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety."
-      },
-      "prayer": "Lord, the day is done, and I release everything left unfinished into Your capable hands. Calm my racing mind and soften the tension in my body as I settle in to rest. Watch over me through the night and renew my strength by morning."
+      "prayer": "Lord, the day is done, and I release everything left unfinished into Your capable hands. Calm my racing mind and soften the tension in my body as I settle in to rest.",
+      "scriptures": [
+        {
+          "reference": "Psalm 4:8",
+          "verses": {
+            "WEB": "Paste Psalm 4:8 (WEB)",
+            "KJV": "Paste Psalm 4:8 (KJV)"
+          }
+        },
+        {
+          "reference": "Proverbs 3:24",
+          "verses": {
+            "WEB": "Paste Proverbs 3:24 (WEB)",
+            "KJV": "Paste Proverbs 3:24 (KJV)"
+          }
+        },
+        {
+          "reference": "Psalm 127:2",
+          "verses": {
+            "WEB": "Paste Psalm 127:2 (WEB)",
+            "KJV": "Paste Psalm 127:2 (KJV)"
+          }
+        }
+      ]
     },
     {
       "id": "strength-and-courage",
       "title": "Strength & Courage",
       "subtitle": "Step forward knowing God goes with you",
       "accentColor": "#C4A46B",
-      "reference": "Joshua 1:9",
-      "verses": {
-        "WEB": "Haven't I commanded you? Be strong and courageous. Don't be afraid. Don't be dismayed, for the LORD your God is with you wherever you go.",
-        "KJV": "Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest."
-      },
-      "prayer": "God of strength, when what lies ahead feels larger than I can handle, steady my heart with courage. I do not need to walk blindly in my own power, because You go before me and beside me. Fill me with quiet resolve to meet today with faith and grace."
+      "prayer": "God of strength, when what lies ahead feels larger than I can handle, steady my heart with courage. Fill me with quiet resolve to meet today with faith and grace.",
+      "scriptures": [
+        {
+          "reference": "Joshua 1:9",
+          "verses": {
+            "WEB": "Paste Joshua 1:9 (WEB)",
+            "KJV": "Paste Joshua 1:9 (KJV)"
+          }
+        },
+        {
+          "reference": "Isaiah 40:31",
+          "verses": {
+            "WEB": "Paste Isaiah 40:31 (WEB)",
+            "KJV": "Paste Isaiah 40:31 (KJV)"
+          }
+        },
+        {
+          "reference": "Philippians 4:13",
+          "verses": {
+            "WEB": "Paste Philippians 4:13 (WEB)",
+            "KJV": "Paste Philippians 4:13 (KJV)"
+          }
+        },
+        {
+          "reference": "2 Timothy 1:7",
+          "verses": {
+            "WEB": "Paste 2 Timothy 1:7 (WEB)",
+            "KJV": "Paste 2 Timothy 1:7 (KJV)"
+          }
+        }
+      ]
     },
     {
       "id": "praying-for-family",
       "title": "Praying for Family",
       "subtitle": "Speak blessing, protection, and peace over loved ones",
       "accentColor": "#C4A46B",
-      "reference": "Numbers 6:24-26",
-      "verses": {
-        "WEB": "The LORD bless you, and keep you. The LORD make his face to shine on you, and be gracious to you. The LORD lift up his face towards you, and give you peace.",
-        "KJV": "The LORD bless thee, and keep thee: The LORD make his face shine upon thee, and be gracious unto thee: The LORD lift up his countenance upon thee, and give thee peace."
-      },
-      "prayer": "Heavenly Father, I lift up my family and loved ones to You by name in my heart right now. Protect them, soften our words with patience toward one another, and let Your favor rest on our home. Wherever each of them goes today, surround them with Your steady peace."
+      "prayer": "Heavenly Father, I lift up my family and loved ones to You by name right now. Protect them, soften our words with patience toward one another, and surround our home with Your steady peace.",
+      "scriptures": [
+        {
+          "reference": "Numbers 6:24-26",
+          "verses": {
+            "WEB": "Paste Numbers 6:24-26 (WEB)",
+            "KJV": "Paste Numbers 6:24-26 (KJV)"
+          }
+        },
+        {
+          "reference": "Joshua 24:15",
+          "verses": {
+            "WEB": "Paste Joshua 24:15 (WEB)",
+            "KJV": "Paste Joshua 24:15 (KJV)"
+          }
+        },
+        {
+          "reference": "Colossians 3:14",
+          "verses": {
+            "WEB": "Paste Colossians 3:14 (WEB)",
+            "KJV": "Paste Colossians 3:14 (KJV)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "healing-and-health",
+      "title": "Healing & Health",
+      "subtitle": "Ask for restoration, relief, and steady strength",
+      "accentColor": "#6B8E78",
+      "prayer": "Lord, You are the Great Physician. Bring gentle healing to body, mind, and spirit, give wisdom to caregivers, and hold me steady while I wait for recovery.",
+      "scriptures": [
+        {
+          "reference": "Jeremiah 17:14",
+          "verses": {
+            "WEB": "Paste Jeremiah 17:14 (WEB)",
+            "KJV": "Paste Jeremiah 17:14 (KJV)"
+          }
+        },
+        {
+          "reference": "Psalm 103:2-3",
+          "verses": {
+            "WEB": "Paste Psalm 103:2-3 (WEB)",
+            "KJV": "Paste Psalm 103:2-3 (KJV)"
+          }
+        },
+        {
+          "reference": "James 5:14-15",
+          "verses": {
+            "WEB": "Paste James 5:14-15 (WEB)",
+            "KJV": "Paste James 5:14-15 (KJV)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-and-grace",
+      "title": "Forgiveness & Grace",
+      "subtitle": "Release resentment and receive a fresh start",
+      "accentColor": "#C4A46B",
+      "prayer": "Merciful Father, soften my heart toward those who have hurt me and help me forgive as I have been forgiven. Wash away guilt and renew a steady, gentle spirit within me.",
+      "scriptures": [
+        {
+          "reference": "Ephesians 4:32",
+          "verses": {
+            "WEB": "Paste Ephesians 4:32 (WEB)",
+            "KJV": "Paste Ephesians 4:32 (KJV)"
+          }
+        },
+        {
+          "reference": "1 John 1:9",
+          "verses": {
+            "WEB": "Paste 1 John 1:9 (WEB)",
+            "KJV": "Paste 1 John 1:9 (KJV)"
+          }
+        },
+        {
+          "reference": "Colossians 3:13",
+          "verses": {
+            "WEB": "Paste Colossians 3:13 (WEB)",
+            "KJV": "Paste Colossians 3:13 (KJV)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "patience-and-waiting",
+      "title": "Patience & Waiting",
+      "subtitle": "Find peace when answers take time",
+      "accentColor": "#6B8E78",
+      "prayer": "Lord, waiting is rarely easy, yet You are always working behind the scenes. Quiet my impatience and teach me to trust Your timing one day at a time.",
+      "scriptures": [
+        {
+          "reference": "Psalm 27:14",
+          "verses": {
+            "WEB": "Paste Psalm 27:14 (WEB)",
+            "KJV": "Paste Psalm 27:14 (KJV)"
+          }
+        },
+        {
+          "reference": "Romans 8:25",
+          "verses": {
+            "WEB": "Paste Romans 8:25 (WEB)",
+            "KJV": "Paste Romans 8:25 (KJV)"
+          }
+        },
+        {
+          "reference": "Galatians 6:9",
+          "verses": {
+            "WEB": "Paste Galatians 6:9 (WEB)",
+            "KJV": "Paste Galatians 6:9 (KJV)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hope-for-tomorrow",
+      "title": "Hope for Tomorrow",
+      "subtitle": "Look ahead with quiet confidence and renewal",
+      "accentColor": "#C4A46B",
+      "prayer": "God of hope, lift my eyes beyond today's limits. Remind me that Your mercies are new every morning and that You hold every tomorrow in good hands.",
+      "scriptures": [
+        {
+          "reference": "Romans 15:13",
+          "verses": {
+            "WEB": "Paste Romans 15:13 (WEB)",
+            "KJV": "Paste Romans 15:13 (KJV)"
+          }
+        },
+        {
+          "reference": "Jeremiah 29:11",
+          "verses": {
+            "WEB": "Paste Jeremiah 29:11 (WEB)",
+            "KJV": "Paste Jeremiah 29:11 (KJV)"
+          }
+        },
+        {
+          "reference": "Lamentations 3:22-23",
+          "verses": {
+            "WEB": "Paste Lamentations 3:22-23 (WEB)",
+            "KJV": "Paste Lamentations 3:22-23 (KJV)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "provision-and-work",
+      "title": "Provision & Work",
+      "subtitle": "Trust God with finances, effort, and daily needs",
+      "accentColor": "#6B8E78",
+      "prayer": "Provider God, thank You for seeing every need before I even ask. Bless the work of my hands, grant me integrity and diligence, and calm any worry about what is enough.",
+      "scriptures": [
+        {
+          "reference": "Philippians 4:19",
+          "verses": {
+            "WEB": "Paste Philippians 4:19 (WEB)",
+            "KJV": "Paste Philippians 4:19 (KJV)"
+          }
+        },
+        {
+          "reference": "Colossians 3:23",
+          "verses": {
+            "WEB": "Paste Colossians 3:23 (WEB)",
+            "KJV": "Paste Colossians 3:23 (KJV)"
+          }
+        },
+        {
+          "reference": "Matthew 6:33",
+          "verses": {
+            "WEB": "Paste Matthew 6:33 (WEB)",
+            "KJV": "Paste Matthew 6:33 (KJV)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "friendship-and-community",
+      "title": "Friendship & Community",
+      "subtitle": "Pray for loyal friends, encouragement, and unity",
+      "accentColor": "#C4A46B",
+      "prayer": "Lord, thank You for creating us for connection. Bring faithful, encouraging friends into my path and help me be a steady, loving friend to others.",
+      "scriptures": [
+        {
+          "reference": "Proverbs 17:17",
+          "verses": {
+            "WEB": "Paste Proverbs 17:17 (WEB)",
+            "KJV": "Paste Proverbs 17:17 (KJV)"
+          }
+        },
+        {
+          "reference": "Ecclesiastes 4:9-10",
+          "verses": {
+            "WEB": "Paste Ecclesiastes 4:9-10 (WEB)",
+            "KJV": "Paste Ecclesiastes 4:9-10 (KJV)"
+          }
+        },
+        {
+          "reference": "1 Thessalonians 5:11",
+          "verses": {
+            "WEB": "Paste 1 Thessalonians 5:11 (WEB)",
+            "KJV": "Paste 1 Thessalonians 5:11 (KJV)"
+          }
+        }
+      ]
     }
   ]
 }
