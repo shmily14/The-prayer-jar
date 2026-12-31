@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "The Prayer Jar",
+    "slug": "the-prayer-jar",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FAF6F0",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#FAF6F0"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.theprayerjar.app"
+    },
+    "android": {
+      "package": "com.theprayerjar.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#FAF6F0"
+      }
+    },
+    "plugins": [
+      "expo-font",
+      "expo-status-bar",
+      "expo-splash-screen"
+    ],
+    "extra": {
+      "offlineOnly": true
+    }
+  }
+}

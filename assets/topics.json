@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "title": "The Prayer Jar — Starter Topics",
+    "translations": {
+      "WEB": {
+        "name": "World English Bible (British Edition)",
+        "publicDomain": true
+      },
+      "KJV": {
+        "name": "King James Version",
+        "publicDomain": true
+      }
+    }
+  },
+  "topics": [
+    {
+      "id": "anxious-or-overwhelmed",
+      "title": "Anxious or Overwhelmed",
+      "subtitle": "Release heavy thoughts and rest in steady peace",
+      "accentColor": "#6B8E78",
+      "reference": "Philippians 4:6-7",
+      "verses": {
+        "WEB": "In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God. And the peace of God, which surpasses all understanding, will guard your hearts and your thoughts in Christ Jesus.",
+        "KJV": "Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God. And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus."
+      },
+      "prayer": "Lord, my thoughts feel crowded and heavy right now, and I lay each worry down before You. Guard my heart and mind with Your quiet peace that goes beyond what I can understand. Help me breathe slowly and take just the next faithful step in Your care."
+    },
+    {
+      "id": "grateful-and-thankful",
+      "title": "Grateful & Thankful",
+      "subtitle": "Pause to notice quiet mercies and daily gifts",
+      "accentColor": "#C4A46B",
+      "reference": "1 Thessalonians 5:16-18",
+      "verses": {
+        "WEB": "Always rejoice. Pray without ceasing. In everything give thanks, for this is the will of God in Christ Jesus towards you.",
+        "KJV": "Rejoice evermore. Pray without ceasing. In every thing give thanks: for this is the will of God in Christ Jesus concerning you."
+      },
+      "prayer": "Thank You, God, for the ordinary mercies woven into this day—both the ones I easily see and the ones I almost miss. Open my eyes to notice Your goodness in small moments, and anchor my heart in steady gratitude. May my thankfulness overflow in kindness to the people around me."
+    },
+    {
+      "id": "need-wisdom",
+      "title": "Need Wisdom",
+      "subtitle": "Ask freely for calm clarity and discernment",
+      "accentColor": "#6B8E78",
+      "reference": "James 1:5",
+      "verses": {
+        "WEB": "But if any of you lacks wisdom, let him ask of God, who gives to all liberally and without reproach, and it will be given to him.",
+        "KJV": "If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him."
+      },
+      "prayer": "Father, I come to You honestly admitting I do not have all the answers. Grant me generous, unhurried wisdom to see this decision clearly and choose what is right and loving. Quiet the pressure to rush, and guide my steps in Your truth."
+    },
+    {
+      "id": "lonely-or-discouraged",
+      "title": "Lonely or Discouraged",
+      "subtitle": "Remember you are seen, held, and never alone",
+      "accentColor": "#6B8E78",
+      "reference": "Isaiah 41:10",
+      "verses": {
+        "WEB": "Don't you be afraid, for I am with you. Don't be dismayed, for I am your God. I will strengthen you. Yes, I will help you. Yes, I will uphold you with the right hand of my righteousness.",
+        "KJV": "Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness."
+      },
+      "prayer": "Loving God, when this season feels quiet and isolating, remind me how close You really are. Lift my discouraged spirit with the assurance that I am deeply known and upheld by Your strength. Surround me with gentle reminders of Your presence today."
+    },
+    {
+      "id": "grief-and-comfort",
+      "title": "Grief & Comfort",
+      "subtitle": "Bring sorrow and tender memories into God's nearness",
+      "accentColor": "#C4A46B",
+      "reference": "Psalm 34:18",
+      "verses": {
+        "WEB": "The LORD is near to those who have a broken heart, and saves those who have a crushed spirit.",
+        "KJV": "The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit."
+      },
+      "prayer": "Compassionate Lord, You do not turn away from sorrow, and I bring my aching heart just as it is to You. Sit close with me in this grief, hold every memory gently, and carry what feels too heavy to bear. Give me grace to take one quiet breath and one day at a time."
+    },
+    {
+      "id": "peace-for-sleep",
+      "title": "Peace for Sleep",
+      "subtitle": "Set down the day and rest safely through the night",
+      "accentColor": "#6B8E78",
+      "reference": "Psalm 4:8",
+      "verses": {
+        "WEB": "In peace I will both lay myself down and sleep, for you alone, LORD, make me live in safety.",
+        "KJV": "I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety."
+      },
+      "prayer": "Lord, the day is done, and I release everything left unfinished into Your capable hands. Calm my racing mind and soften the tension in my body as I settle in to rest. Watch over me through the night and renew my strength by morning."
+    },
+    {
+      "id": "strength-and-courage",
+      "title": "Strength & Courage",
+      "subtitle": "Step forward knowing God goes with you",
+      "accentColor": "#C4A46B",
+      "reference": "Joshua 1:9",
+      "verses": {
+        "WEB": "Haven't I commanded you? Be strong and courageous. Don't be afraid. Don't be dismayed, for the LORD your God is with you wherever you go.",
+        "KJV": "Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest."
+      },
+      "prayer": "God of strength, when what lies ahead feels larger than I can handle, steady my heart with courage. I do not need to walk blindly in my own power, because You go before me and beside me. Fill me with quiet resolve to meet today with faith and grace."
+    },
+    {
+      "id": "praying-for-family",
+      "title": "Praying for Family",
+      "subtitle": "Speak blessing, protection, and peace over loved ones",
+      "accentColor": "#C4A46B",
+      "reference": "Numbers 6:24-26",
+      "verses": {
+        "WEB": "The LORD bless you, and keep you. The LORD make his face to shine on you, and be gracious to you. The LORD lift up his face towards you, and give you peace.",
+        "KJV": "The LORD bless thee, and keep thee: The LORD make his face shine upon thee, and be gracious unto thee: The LORD lift up his countenance upon thee, and give thee peace."
+      },
+      "prayer": "Heavenly Father, I lift up my family and loved ones to You by name in my heart right now. Protect them, soften our words with patience toward one another, and let Your favor rest on our home. Wherever each of them goes today, surround them with Your steady peace."
+    }
+  ]
+}
