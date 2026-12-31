@@ -12,6 +12,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { TOPIC_DEFAULT_CATEGORY } from '../constants/categories';
 import { radii, spacing, typography } from '../constants/theme';
 import { usePrayer } from '../context/PrayerContext';
+import { getDailyScripture } from '../data/topics';
 import type { BibleTranslation, PrayerTopic } from '../types/prayer';
 
 interface TopicDetailModalProps {
@@ -33,13 +34,22 @@ export function TopicDetailModal({
     preferences.preferredTranslation
   );
   const [savedFeedback, setSavedFeedback] = useState(false);
+  const [scriptureIndex, setScriptureIndex] = useState(0);
+  const [showAllVerses, setShowAllVerses] = useState(false);
 
   useEffect(() => {
-    if (visible) {
+    if (visible && topic) {
       setTranslation(preferences.preferredTranslation);
       setSavedFeedback(false);
+      setShowAllVerses(false);
+
+      const daily = getDailyScripture(topic);
+      const initialIdx = topic.scriptures.findIndex(
+        (s) => s.reference === daily.reference
+      );
+      setScriptureIndex(initialIdx >= 0 ? initialIdx : 0);
     }
-  }, [visible, preferences.preferredTranslation]);
+  }, [visible, topic, preferences.preferredTranslation]);
 
   if (!topic) return null;
 
@@ -47,9 +57,23 @@ export function TopicDetailModal({
   const accent = isGold ? theme.highlight : theme.accent;
   const accentTint = isGold ? theme.highlightLight : theme.accentLight;
 
+  const scriptures = topic.scriptures ?? [];
+  const activeScripture = scriptures[scriptureIndex] ?? scriptures[0];
+  const hasMultiple = scriptures.length > 1;
+
   const handleToggleTranslation = (next: BibleTranslation) => {
     setTranslation(next);
     setPreferredTranslation(next);
+  };
+
+  const handlePrevScripture = () => {
+    if (!hasMultiple) return;
+    setScriptureIndex((prev) => (prev - 1 + scriptures.length) % scriptures.length);
+  };
+
+  const handleNextScripture = () => {
+    if (!hasMultiple) return;
+    setScriptureIndex((prev) => (prev + 1) % scriptures.length);
   };
 
   const handleSaveToJar = () => {
@@ -58,7 +82,7 @@ export function TopicDetailModal({
       text: topic.prayer,
       category: TOPIC_DEFAULT_CATEGORY[topic.id] ?? 'personal',
       topicId: topic.id,
-      reference: topic.reference,
+      reference: activeScripture?.reference,
     });
     setSavedFeedback(true);
     onSavedToJar?.();
@@ -136,19 +160,116 @@ export function TopicDetailModal({
             </View>
 
             {/* Scripture card */}
-            <View
-              style={[
-                styles.verseCard,
-                { backgroundColor: accentTint, borderLeftColor: accent },
-              ]}
-            >
-              <Text style={[styles.verseText, { color: theme.textPrimary }]}>
-                “{topic.verses[translation]}”
-              </Text>
-              <Text style={[styles.reference, { color: theme.textSecondary }]}>
-                — {topic.reference} ({translation})
-              </Text>
-            </View>
+            {activeScripture && (
+              <View
+                style={[
+                  styles.verseCard,
+                  { backgroundColor: accentTint, borderLeftColor: accent },
+                ]}
+              >
+                <Text style={[styles.verseText, { color: theme.textPrimary }]}>
+                  “{activeScripture.verses[translation]}”
+                </Text>
+
+                <View style={styles.verseFooter}>
+                  <Text style={[styles.reference, { color: theme.textSecondary }]}>
+                    — {activeScripture.reference} ({translation})
+                  </Text>
+
+                  {hasMultiple && (
+                    <View style={styles.verseNav}>
+                      <Pressable
+                        onPress={handlePrevScripture}
+                        hitSlop={8}
+                        accessibilityLabel="Previous verse"
+                      >
+                        <Ionicons
+                          name="chevron-back"
+                          size={18}
+                          color={theme.textSecondary}
+                        />
+                      </Pressable>
+                      <Text
+                        style={[styles.verseCount, { color: theme.textSecondary }]}
+                      >
+                        {scriptureIndex + 1} / {scriptures.length}
+                      </Text>
+                      <Pressable
+                        onPress={handleNextScripture}
+                        hitSlop={8}
+                        accessibilityLabel="Next verse"
+                      >
+                        <Ionicons
+                          name="chevron-forward"
+                          size={18}
+                          color={theme.textSecondary}
+                        />
+                      </Pressable>
+                    </View>
+                  )}
+                </View>
+
+                {hasMultiple && (
+                  <Pressable
+                    onPress={() => setShowAllVerses((prev) => !prev)}
+                    style={styles.toggleBankBtn}
+                  >
+                    <Text style={[styles.toggleBankText, { color: accent }]}>
+                      {showAllVerses
+                        ? 'Hide verse list'
+                        : `See all ${scriptures.length} verses in this category`}
+                    </Text>
+                    <Ionicons
+                      name={showAllVerses ? 'chevron-up' : 'chevron-down'}
+                      size={14}
+                      color={accent}
+                    />
+                  </Pressable>
+                )}
+
+                {showAllVerses && hasMultiple && (
+                  <View
+                    style={[
+                      styles.bankList,
+                      { borderTopColor: theme.border },
+                    ]}
+                  >
+                    {scriptures.map((item, idx) => {
+                      const isSelected = idx === scriptureIndex;
+                      return (
+                        <Pressable
+                          key={item.reference}
+                          onPress={() => setScriptureIndex(idx)}
+                          style={[
+                            styles.bankItem,
+                            isSelected && { backgroundColor: theme.surface },
+                          ]}
+                        >
+                          <Text
+                            style={[
+                              styles.bankItemRef,
+                              {
+                                color: isSelected ? accent : theme.textPrimary,
+                                fontWeight: isSelected ? '700' : '500',
+                              },
+                            ]}
+                          >
+                            {item.reference}
+                          </Text>
+                          {isSelected && (
+                            <Ionicons
+                              name="checkmark"
+                              size={15}
+                              color={accent}
+                            />
+                          )}
+                        </Pressable>
+                      );
+                    })}
+                  </View>
+                )}
+              </View>
+            )}
 
             {/* Prayer inspiration */}
             <Text style={[styles.sectionLabel, { color: theme.textSecondary }]}>
@@ -276,13 +397,58 @@ const styles = StyleSheet.create({
     fontSize: typography.sizes.verse,
     lineHeight: typography.lineHeights.verse,
   },
+  verseFooter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: spacing.md,
+    gap: 8,
+  },
   reference: {
     fontFamily: typography.sansFamily,
     fontSize: typography.sizes.caption,
     fontWeight: '600',
     letterSpacing: 0.3,
-    marginTop: spacing.md,
-    textAlign: 'right',
+    flexShrink: 1,
+  },
+  verseNav: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  verseCount: {
+    fontFamily: typography.sansFamily,
+    fontSize: typography.sizes.caption,
+  },
+  toggleBankBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    marginTop: spacing.sm,
+    alignSelf: 'flex-start',
+  },
+  toggleBankText: {
+    fontFamily: typography.sansFamily,
+    fontSize: typography.sizes.caption,
+    fontWeight: '600',
+  },
+  bankList: {
+    marginTop: spacing.sm,
+    paddingTop: spacing.sm,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    gap: 4,
+  },
+  bankItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 6,
+    paddingHorizontal: 8,
+    borderRadius: radii.sm,
+  },
+  bankItemRef: {
+    fontFamily: typography.sansFamily,
+    fontSize: typography.sizes.caption,
   },
   sectionLabel: {
     fontFamily: typography.sansFamily,
